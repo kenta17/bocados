@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bocados Dorados - Menú</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">👨‍🍳</div>
+      <div class="logo-text">
+        <span class="logo-bocados">Bocados</span>
+        <span class="logo-dorados">Doradós</span>
+        <span class="logo-sub">Empanadas de Queso</span>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="main-nav">
+      <a href="index.html" class="nav-link">🏠 Inicio</a>
+      <a href="menu.html" class="nav-link active">🥐 Menú</a>
+      <a href="nosotros.html" class="nav-link">ℹ️ Nosotros</a>
+      <a href="contacto.html" class="nav-link">📞 Contacto</a>
+      <a href="carrito.html" class="nav-link carrito-btn">
+        🛒 Carrito <span class="cart-count" id="cart-count">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- TÍTULO -->
+  <section class="page-title-section">
+    <div class="container">
+      <h2 class="page-title">🥐 Nuestro Menú</h2>
+      <p class="page-subtitle">Elige tus empanadas favoritas y agrégalas al carrito</p>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section class="menu-section">
+    <div class="container">
+      <div class="products-grid">
+
+        <!-- Producto 1: Empanada suelta -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img
+              src="img/empanadas.jpg"
+              alt="Empanada de Queso"
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=480&q=80'"
+            />
+            <div class="product-badge">⭐ Popular</div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Empanada de Queso</h3>
+            <p class="product-desc">Crujiente por fuera, derretida por dentro. Masa casera artesanal horneada al momento con ingredientes naturales.</p>
+            <div class="product-bottom">
+              <span class="product-price">Bs. 3</span>
+              <div class="quantity-controls">
+                <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                <input type="number" class="qty-input" value="1" min="1" max="99" />
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart('Empanada de Queso', 3, this)">🛒 Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 2: Docena -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img
+              src="img/empanadas.jpg"
+              alt="Docena de Empanadas"
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=480&q=80'"
+            />
+            <div class="product-badge promo">🔥 ¡Ahorro!</div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Docena de Empanadas</h3>
+            <p class="product-desc">12 empanadas de queso al mejor precio. Ideal para compartir en familia o con amigos.</p>
+            <div class="product-bottom">
+              <span class="product-price">Bs. 36</span>
+              <div class="quantity-controls">
+                <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                <input type="number" class="qty-input" value="1" min="1" max="99" />
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart('Docena de Empanadas', 36, this)">🛒 Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 3: Media docena -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img
+              src="img/empanadas.jpg"
+              alt="Media Docena de Empanadas"
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=480&q=80'"
+            />
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Media Docena</h3>
+            <p class="product-desc">6 empanadas de queso recién horneadas. Perfectas para una merienda especial.</p>
+            <div class="product-bottom">
+              <span class="product-price">Bs. 18</span>
+              <div class="quantity-controls">
+                <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                <input type="number" class="qty-input" value="1" min="1" max="99" />
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart('Media Docena de Empanadas', 18, this)">🛒 Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Producto 4: Combo Familiar -->
+        <div class="product-card">
+          <div class="product-img-wrapper">
+            <img
+              src="img/empanadas.jpg"
+              alt="Combo Familiar"
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=480&q=80'"
+            />
+            <div class="product-badge promo">💎 Combo</div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Combo Familiar x2 Docenas</h3>
+            <p class="product-desc">24 empanadas de queso para toda la familia. El mejor precio por unidad de todo el menú.</p>
+            <div class="product-bottom">
+              <span class="product-price">Bs. 70</span>
+              <div class="quantity-controls">
+                <button class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                <input type="number" class="qty-input" value="1" min="1" max="99" />
+                <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+              <button class="btn-add-cart" onclick="addToCart('Combo Familiar x2 Docenas', 70, this)">🛒 Agregar</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="go-cart-wrapper">
+        <a href="carrito.html" class="btn-go-cart">🛒 Ver Carrito y Continuar →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY BANNER -->
+  <section class="delivery-banner">
+    <div class="container delivery-content">
+      <div class="delivery-left">
+        <span class="delivery-icon">🛵</span>
+        <div>
+          <strong>¡Haz tu pedido!</strong><br>
+          <span style="color:#FFE9C2;">Delivery Disponible</span>
+        </div>
+      </div>
+      <div class="delivery-right">
+        <em>Bocados Dorados...</em><br>
+        <span>un gusto en cada mordida ♥</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Bocados Dorados – Todos los derechos reservados | Calle Tevenet</p>
+    <p>WhatsApp: <a href="https://wa.me/59171886339" target="_blank">+591 71886339</a></p>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>

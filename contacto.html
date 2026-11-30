@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bocados Dorados - Contacto</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">👨‍🍳</div>
+      <div class="logo-text">
+        <span class="logo-bocados">Bocados</span>
+        <span class="logo-dorados">Doradós</span>
+        <span class="logo-sub">Empanadas de Queso</span>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="main-nav">
+      <a href="index.html" class="nav-link">🏠 Inicio</a>
+      <a href="menu.html" class="nav-link">🥐 Menú</a>
+      <a href="nosotros.html" class="nav-link">ℹ️ Nosotros</a>
+      <a href="contacto.html" class="nav-link active">📞 Contacto</a>
+      <a href="carrito.html" class="nav-link carrito-btn">
+        🛒 Carrito <span class="cart-count" id="cart-count">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- TÍTULO -->
+  <section class="page-title-section">
+    <div class="container">
+      <h2 class="page-title">📞 Contáctanos</h2>
+      <p class="page-subtitle">Estamos para atenderte. ¡Haz tu pedido hoy!</p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto-section">
+    <div class="container">
+      <div class="contacto-grid">
+
+        <!-- FORMULARIO -->
+        <div class="contacto-form">
+          <div class="form-title">✉️ Envíanos un mensaje</div>
+
+          <div class="form-group">
+            <label for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" placeholder="Ej: Juan Pérez" />
+          </div>
+          <div class="form-group">
+            <label for="telefono">Tu teléfono / WhatsApp</label>
+            <input type="tel" id="telefono" placeholder="+591 7XXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label for="asunto">Asunto</label>
+            <select id="asunto">
+              <option value="">Selecciona una opción...</option>
+              <option value="pedido">Hacer un pedido</option>
+              <option value="delivery">Consulta sobre delivery</option>
+              <option value="mayoreo">Pedido al por mayor</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" rows="4" placeholder="Escribe tu consulta o pedido aquí..."></textarea>
+          </div>
+
+          <button class="btn-submit" onclick="enviarMensaje()">
+            📨 Enviar por WhatsApp
+          </button>
+        </div>
+
+        <!-- INFO DE CONTACTO -->
+        <div class="contacto-info">
+
+          <div class="info-card">
+            <span class="info-icon">📱</span>
+            <div>
+              <div class="info-title">WhatsApp</div>
+              <div class="info-text">
+                <strong>+591 71886339</strong><br>
+                Disponible de Lunes a Domingo<br>
+                7:00 AM – 8:00 PM
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-icon">📍</span>
+            <div>
+              <div class="info-title">Ubicación</div>
+              <div class="info-text">
+                Calle Tevenet<br>
+                Bolivia<br>
+                <em style="color:#a07050;">Consulta disponibilidad de delivery en tu zona</em>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-icon">🕐</span>
+            <div>
+              <div class="info-title">Horario de Atención</div>
+              <div class="info-text">
+                Lunes a Viernes: 7:00 AM – 7:00 PM<br>
+                Sábado y Domingo: 8:00 AM – 6:00 PM<br>
+                <em style="color:#38a169;font-weight:800;">¡Horneadas al momento!</em>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <span class="info-icon">🛵</span>
+            <div>
+              <div class="info-title">Delivery</div>
+              <div class="info-text">
+                Entrega a domicilio disponible.<br>
+                Consulta tiempo de entrega y zona de cobertura por WhatsApp.
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTÓN WA DIRECTO -->
+          <a href="https://wa.me/59171886339?text=Hola!%20Quiero%20hacer%20un%20pedido%20de%20Bocados%20Dorados%20🥐"
+             target="_blank" class="whatsapp-btn">
+            <svg style="width:28px;height:28px;fill:white;flex-shrink:0;" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16.004 2.667C8.638 2.667 2.667 8.637 2.667 16c0 2.344.63 4.638 1.826 6.656L2.667 29.333l6.879-1.794A13.283 13.283 0 0016.004 29.334C23.37 29.334 29.334 23.364 29.334 16c0-7.364-5.964-13.333-13.33-13.333zm0 24.267a11 11 0 01-5.605-1.535l-.402-.238-4.082 1.065 1.088-3.964-.262-.41A10.959 10.959 0 015.001 16c0-6.072 4.93-11 11.003-11S27.001 9.928 27.001 16s-4.924 10.934-10.997 10.934zm6.009-8.21c-.326-.163-1.927-.952-2.226-1.06-.298-.108-.516-.163-.731.163-.218.326-.842 1.06-1.034 1.278-.19.217-.38.244-.706.082-.326-.163-1.376-.506-2.62-1.617-.968-.864-1.622-1.93-1.812-2.256-.19-.326-.02-.502.143-.664.147-.146.326-.38.49-.57.163-.19.217-.326.326-.543.108-.218.054-.408-.027-.57-.082-.163-.731-1.76-.999-2.41-.264-.636-.535-.549-.731-.559l-.622-.01c-.217 0-.57.082-.869.408-.298.326-1.141 1.115-1.141 2.715s1.168 3.15 1.33 3.368c.163.217 2.298 3.509 5.57 4.92.779.336 1.386.536 1.859.686.782.248 1.493.213 2.056.129.627-.094 1.927-.788 2.198-1.549.272-.762.272-1.414.19-1.549-.08-.136-.298-.217-.625-.38z"/>
+            </svg>
+            Chatear en WhatsApp
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY BANNER -->
+  <section class="delivery-banner">
+    <div class="container delivery-content">
+      <div class="delivery-left">
+        <span class="delivery-icon">🛵</span>
+        <div>
+          <strong>¡Haz tu pedido!</strong><br>
+          <span style="color:#FFE9C2;">Delivery Disponible</span>
+        </div>
+      </div>
+      <div class="delivery-right">
+        <em>Bocados Dorados...</em><br>
+        <span>un gusto en cada mordida ♥</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Bocados Dorados – Todos los derechos reservados | Calle Tevenet</p>
+    <p>WhatsApp: <a href="https://wa.me/59171886339" target="_blank">+591 71886339</a></p>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script>
+    function enviarMensaje() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const asunto = document.getElementById('asunto').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!nombre) {
+        alert('Por favor ingresa tu nombre.');
+        document.getElementById('nombre').focus();
+        return;
+      }
+      if (!mensaje) {
+        alert('Por favor escribe un mensaje.');
+        document.getElementById('mensaje').focus();
+        return;
+      }
+
+      const textoWA = `👋 Hola! Soy *${nombre}*`
+        + (telefono ? ` (${telefono})` : '')
+        + (asunto ? `\n📋 Asunto: *${asunto}*` : '')
+        + `\n\n${mensaje}`;
+
+      window.open(`https://wa.me/59171886339?text=${encodeURIComponent(textoWA)}`, '_blank');
+    }
+  </script>
+</body>
+</html>

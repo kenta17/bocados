@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bocados Dorados - Carrito</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">👨‍🍳</div>
+      <div class="logo-text">
+        <span class="logo-bocados">Bocados</span>
+        <span class="logo-dorados">Doradós</span>
+        <span class="logo-sub">Empanadas de Queso</span>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="main-nav">
+      <a href="index.html" class="nav-link">🏠 Inicio</a>
+      <a href="menu.html" class="nav-link">🥐 Menú</a>
+      <a href="nosotros.html" class="nav-link">ℹ️ Nosotros</a>
+      <a href="contacto.html" class="nav-link">📞 Contacto</a>
+      <a href="carrito.html" class="nav-link active carrito-btn">
+        🛒 Carrito <span class="cart-count" id="cart-count">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- TÍTULO -->
+  <section class="page-title-section">
+    <div class="container">
+      <h2 class="page-title">🛒 Tu Carrito</h2>
+      <p class="page-subtitle">Revisa tu pedido antes de pagar</p>
+    </div>
+  </section>
+
+  <!-- CARRITO -->
+  <section class="carrito-section">
+    <div class="carrito-container">
+
+      <!-- TABLA DE ITEMS -->
+      <div>
+        <div class="cart-table">
+          <div class="cart-header">
+            <span>Producto</span>
+            <span>Cantidad</span>
+            <span>Subtotal</span>
+            <span></span>
+          </div>
+          <div class="cart-items" id="cart-items"></div>
+        </div>
+
+        <!-- VACÍO -->
+        <div class="cart-empty" id="cart-empty" style="display:none;">
+          <div class="cart-empty-icon">🛒</div>
+          <h3 style="color:#a07050;font-size:1.3rem;margin-bottom:8px;">Tu carrito está vacío</h3>
+          <p style="color:#b08060;">¡Agrega algunas empanadas deliciosas!</p>
+          <br>
+          <a href="menu.html" class="btn-pedir" style="display:inline-block;">Ver Menú →</a>
+        </div>
+
+        <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="menu.html" style="
+            display:inline-block;
+            background:transparent;
+            border:2px solid #5C2D00;
+            color:#5C2D00;
+            font-weight:800;
+            padding:10px 24px;
+            border-radius:50px;
+            font-size:0.9rem;
+            font-family:'Nunito',sans-serif;
+            cursor:pointer;
+            text-decoration:none;
+          ">← Seguir comprando</a>
+          <button class="btn-vaciar" style="width:auto;padding:10px 24px;" onclick="vaciarCarrito()">
+            🗑️ Vaciar carrito
+          </button>
+        </div>
+      </div>
+
+      <!-- RESUMEN Y DATOS -->
+      <div id="cart-summary-block">
+        <div class="cart-summary">
+          <div class="summary-title">📋 Resumen del Pedido</div>
+
+          <div class="summary-row">
+            <span>Artículos (<span id="summary-count">0</span>)</span>
+            <span id="summary-subtotal">Bs. 0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span id="summary-delivery">Bs. 0.00</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="summary-total">Bs. 0.00</span>
+          </div>
+
+          <div style="height:20px;"></div>
+
+          <!-- DATOS DEL CLIENTE -->
+          <div class="delivery-option">
+            <label for="customer-name">👤 Tu nombre</label>
+            <input type="text" id="customer-name" placeholder="Ej: María González" />
+          </div>
+          <div class="delivery-option">
+            <label for="delivery-address">📍 Dirección de entrega</label>
+            <input type="text" id="delivery-address" placeholder="Calle, número, referencia..." />
+          </div>
+          <div class="delivery-option">
+            <label for="delivery-notes">📝 Notas adicionales</label>
+            <textarea id="delivery-notes" rows="2" placeholder="Sin sal, extra queso, horario preferido..."></textarea>
+          </div>
+
+          <button class="btn-pagar" onclick="irAPagar()">
+            💳 Proceder al Pago
+          </button>
+
+          <div style="margin-top:12px;text-align:center;font-size:0.82rem;color:#a07050;font-weight:600;">
+            🔒 Pago seguro vía QR o WhatsApp
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DELIVERY BANNER -->
+  <section class="delivery-banner">
+    <div class="container delivery-content">
+      <div class="delivery-left">
+        <span class="delivery-icon">🛵</span>
+        <div>
+          <strong>¡Haz tu pedido!</strong><br>
+          <span style="color:#FFE9C2;">Delivery Disponible</span>
+        </div>
+      </div>
+      <div class="delivery-right">
+        <em>Bocados Dorados...</em><br>
+        <span>un gusto en cada mordida ♥</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Bocados Dorados – Todos los derechos reservados | Calle Tevenet</p>
+    <p>WhatsApp: <a href="https://wa.me/59171886339" target="_blank">+591 71886339</a></p>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>

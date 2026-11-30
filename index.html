@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bocados Dorados - Inicio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">👨‍🍳</div>
+      <div class="logo-text">
+        <span class="logo-bocados">Bocados</span>
+        <span class="logo-dorados">Doradós</span>
+        <span class="logo-sub">Empanadas de Queso</span>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="main-nav">
+      <a href="index.html" class="nav-link active">🏠 Inicio</a>
+      <a href="menu.html" class="nav-link">🥐 Menú</a>
+      <a href="nosotros.html" class="nav-link">ℹ️ Nosotros</a>
+      <a href="contacto.html" class="nav-link">📞 Contacto</a>
+      <a href="carrito.html" class="nav-link carrito-btn">
+        🛒 Carrito <span class="cart-count" id="cart-count">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="sabor-badge">¡Sabor casero en cada mordida!</div>
+        <h1 class="hero-title">
+          <span class="title-empanadas">Empanadas</span><br>
+          <span class="title-de">de </span><span class="title-queso">Queso</span>
+        </h1>
+        <p class="hero-slogan">Crujientes por fuera,<br><em>suaves y deliciosas por dentro</em> ♥</p>
+        <div class="hero-buttons">
+          <a href="menu.html" class="btn-pedir">¡Hacer Pedido!</a>
+          <a href="nosotros.html" class="btn-ver-mas">Ver más</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-img-wrapper">
+          <img
+            src="img/empanadas.jpg"
+            alt="Empanadas de Queso Bocados Dorados"
+            class="hero-img"
+            loading="eager"
+            onerror="this.src='https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=640&q=85'"
+          />
+          <div class="price-badge">
+            <span class="price-label">Desde</span>
+            <span class="price-amount">Bs. 3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ OFRECEMOS + PRECIOS -->
+  <section class="ofertas-section">
+    <div class="container">
+      <div class="ofertas-grid">
+        <div class="ofertas-left">
+          <div class="section-badge">¿Qué ofrecemos?</div>
+          <ul class="ofertas-list">
+            <li>✅ Empanadas de queso al horno</li>
+            <li>✅ Masa casera y crujiente</li>
+            <li>✅ Sabor único y natural</li>
+            <li>✅ Hechas con ingredientes de calidad</li>
+          </ul>
+          <br>
+          <a href="menu.html" class="btn-pedir" style="display:inline-block;margin-top:8px;">Ver Menú Completo →</a>
+        </div>
+        <div class="ofertas-right precios-box">
+          <div class="precios-title">🏷️ Precios</div>
+          <div class="precio-item">
+            <span class="precio-desc">Empanada de queso:</span>
+            <span class="precio-valor">Bs. 3</span>
+          </div>
+          <div class="precio-item">
+            <span class="precio-desc">Docena (12 unidades):</span>
+            <span class="precio-valor">Bs. 36</span>
+          </div>
+          <a href="menu.html" class="btn-pedir mt-1">¡Pedir Ahora!</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARACTERÍSTICAS -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-item">
+          <span class="feature-icon">🌿</span>
+          <span>Ingredientes Naturales</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">✅</span>
+          <span>Calidad Garantizada</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🔥</span>
+          <span>Horneadas al Momento</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📍</span>
+          <span>Ubicación: Calle Tevenet</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY BANNER -->
+  <section class="delivery-banner">
+    <div class="container delivery-content">
+      <div class="delivery-left">
+        <span class="delivery-icon">🛵</span>
+        <div>
+          <strong>¡Haz tu pedido!</strong><br>
+          <span style="color:#FFE9C2;">Delivery Disponible</span>
+        </div>
+      </div>
+      <div class="delivery-right">
+        <em>Bocados Dorados...</em><br>
+        <span>un gusto en cada mordida ♥</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Bocados Dorados – Todos los derechos reservados | Calle Tevenet</p>
+    <p>WhatsApp: <a href="https://wa.me/59171886339" target="_blank">+591 71886339</a></p>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>

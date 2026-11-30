@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bocados Dorados - Nosotros</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-logo">
+      <div class="logo-icon">👨‍🍳</div>
+      <div class="logo-text">
+        <span class="logo-bocados">Bocados</span>
+        <span class="logo-dorados">Doradós</span>
+        <span class="logo-sub">Empanadas de Queso</span>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="main-nav">
+      <a href="index.html" class="nav-link">🏠 Inicio</a>
+      <a href="menu.html" class="nav-link">🥐 Menú</a>
+      <a href="nosotros.html" class="nav-link active">ℹ️ Nosotros</a>
+      <a href="contacto.html" class="nav-link">📞 Contacto</a>
+      <a href="carrito.html" class="nav-link carrito-btn">
+        🛒 Carrito <span class="cart-count" id="cart-count">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- TÍTULO -->
+  <section class="page-title-section">
+    <div class="container">
+      <h2 class="page-title">ℹ️ Nuestra Historia</h2>
+      <p class="page-subtitle">Pasión, sabor y tradición en cada empanada</p>
+    </div>
+  </section>
+
+  <!-- HISTORIA -->
+  <section class="nosotros-section">
+    <div class="container">
+      <div class="nosotros-grid">
+        <div>
+          <h2 class="nosotros-title">¿Quiénes somos?</h2>
+          <p class="nosotros-text">
+            <strong>Bocados Dorados</strong> nació de la pasión por la cocina casera y el deseo de compartir
+            sabores auténticos con nuestra comunidad. Somos una emprendimiento familiar ubicado en
+            <strong>Calle Tevenet</strong>, comprometido con la calidad y el sabor en cada bocado.
+          </p>
+          <p class="nosotros-text">
+            Nuestras empanadas de queso se elaboran artesanalmente cada día, con masa casera crujiente
+            y queso seleccionado que se derrite perfectamente al hornearse. Usamos solo ingredientes
+            naturales, sin conservantes ni aditivos artificiales.
+          </p>
+          <p class="nosotros-text">
+            Creemos que la comida buena no tiene que ser cara ni complicada — solo tiene que estar
+            hecha con amor y los mejores ingredientes.
+          </p>
+        </div>
+        <div>
+          <img
+            src="img/empanadas.jpg"
+            alt="Preparando empanadas en Bocados Dorados"
+            class="nosotros-img"
+            loading="lazy"
+            onerror="this.src='https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80'"
+          />
+        </div>
+      </div>
+
+      <!-- VALORES -->
+      <div style="text-align:center;margin-bottom:28px;">
+        <div class="section-badge">Nuestros Valores</div>
+      </div>
+      <div class="valores-grid">
+        <div class="valor-card">
+          <div class="valor-icon">🌿</div>
+          <div class="valor-title">Ingredientes Naturales</div>
+          <div class="valor-desc">Sin conservantes. Solo lo mejor para ti y tu familia.</div>
+        </div>
+        <div class="valor-card">
+          <div class="valor-icon">❤️</div>
+          <div class="valor-title">Hecho con Amor</div>
+          <div class="valor-desc">Cada empanada es preparada con dedicación y cariño.</div>
+        </div>
+        <div class="valor-card">
+          <div class="valor-icon">🔥</div>
+          <div class="valor-title">Siempre Frescas</div>
+          <div class="valor-desc">Horneadas al momento de tu pedido. Nada de recalentado.</div>
+        </div>
+        <div class="valor-card">
+          <div class="valor-icon">✅</div>
+          <div class="valor-title">Calidad Garantizada</div>
+          <div class="valor-desc">Si no quedas satisfecho, lo solucionamos de inmediato.</div>
+        </div>
+      </div>
+
+      <!-- SEGUNDA IMAGEN -->
+      <div style="margin-top:50px;" class="nosotros-grid">
+        <div>
+          <img
+            src="img/empanadas.jpg"
+            alt="Empanadas de queso"
+            class="nosotros-img"
+            loading="lazy"
+            onerror="this.src='https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80'"
+          />
+        </div>
+        <div>
+          <h2 class="nosotros-title">¿Por qué elegirnos?</h2>
+          <ul class="ofertas-list">
+            <li>✅ Masa artesanal crujiente por fuera</li>
+            <li>✅ Queso que se derrite en cada mordida</li>
+            <li>✅ Delivery disponible en la zona</li>
+            <li>✅ Precios accesibles para toda la familia</li>
+            <li>✅ Pedidos personalizados y al por mayor</li>
+            <li>✅ Atención personalizada por WhatsApp</li>
+          </ul>
+          <br>
+          <a href="menu.html" class="btn-pedir" style="display:inline-block;margin-top:8px;">¡Pedir Ahora!</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY BANNER -->
+  <section class="delivery-banner">
+    <div class="container delivery-content">
+      <div class="delivery-left">
+        <span class="delivery-icon">🛵</span>
+        <div>
+          <strong>¡Haz tu pedido!</strong><br>
+          <span style="color:#FFE9C2;">Delivery Disponible</span>
+        </div>
+      </div>
+      <div class="delivery-right">
+        <em>Bocados Dorados...</em><br>
+        <span>un gusto en cada mordida ♥</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 Bocados Dorados – Todos los derechos reservados | Calle Tevenet</p>
+    <p>WhatsApp: <a href="https://wa.me/59171886339" target="_blank">+591 71886339</a></p>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bocados Dorados - Pagar Pedido</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: linear-gradient(135deg, #FFF3D6 0%, #FFE0A0 60%, #F5C842 100%); }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 28px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #b08040;
+    }
+
+    .step.active { color: #5C2D00; }
+
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #E0B060;
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .step.active .step-num { background: #5C2D00; }
+
+    .step-line {
+      width: 32px; height: 2px;
+      background: #E0B060;
+      margin: 0 4px;
+    }
+
+    .alert-success {
+      background: #c6f6d5;
+      border: 2px solid #38a169;
+      color: #276749;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      font-weight: 800;
+      display: none;
+      margin-top: 16px;
+    }
+
+    .num-pedido {
+      display: inline-block;
+      background: #5C2D00;
+      color: #FFD166;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.1rem;
+      padding: 6px 20px;
+      border-radius: 20px;
+      margin: 8px 0;
+    }
+
+    .wa-note {
+      background: #dcfce7;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      color: #166534;
+      font-weight: 700;
+      margin-top: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="pago-section">
+    <div class="pago-card">
+
+      <!-- HEADER TARJETA -->
+      <div class="pago-header">
+        <div style="font-size:2rem;margin-bottom:8px;">👨‍🍳</div>
+        <h2>Bocados Doradós</h2>
+        <p>Completa tu pago para confirmar el pedido</p>
+      </div>
+
+      <div class="pago-body">
+
+        <!-- PASOS -->
+        <div class="steps">
+          <div class="step active">
+            <div class="step-num">1</div>
+            <span>Revisa</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step active">
+            <div class="step-num">2</div>
+            <span>Escanea QR</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step active">
+            <div class="step-num">3</div>
+            <span>Envía captura</span>
+          </div>
+        </div>
+
+        <!-- RESUMEN -->
+        <div class="pago-resumen">
+          <h3>🛒 Detalle del Pedido</h3>
+          <div id="pago-items">
+            <div style="color:#a07050;text-align:center;padding:10px;">Cargando pedido...</div>
+          </div>
+          <div class="pago-total-row">
+            <span>Total a pagar:</span>
+            <span id="pago-total">Bs. 0.00</span>
+          </div>
+          <div id="pago-cliente" style="margin-top:10px;font-size:0.85rem;color:#7a5a3a;font-weight:700;"></div>
+        </div>
+
+        <!-- QR CODE -->
+        <div class="qr-section">
+          <div class="qr-title">📱 Escanea el código QR para pagar</div>
+          <div class="qr-wrapper">
+            <!--
+              QR de ejemplo — reemplaza la URL de la imagen por tu QR de pago real
+              (QR de Simple, Pagos Net, Tigo Money, Banco Unión, etc.)
+            -->
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/59171886339&bgcolor=FFFFFF&color=5C2D00&qzone=1"
+              alt="Código QR de Pago"
+              width="200"
+              height="200"
+            />
+            <div class="qr-label">
+              Código QR de Bocados Dorados<br>
+              <span style="color:#e08a00;">Bs. <span id="qr-monto">--</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INSTRUCCIONES -->
+        <div class="pago-instrucciones">
+          <h4>📋 ¿Cómo pagar?</h4>
+          <ol>
+            <li>Escanea el código QR con tu app de pagos o cámara</li>
+            <li>Realiza la transferencia por el <strong>monto exacto</strong></li>
+            <li>Toma una <strong>captura de pantalla</strong> del comprobante</li>
+            <li>Envíala por WhatsApp al número <strong>+591 71886339</strong></li>
+            <li>Incluye tu nombre y dirección en el mensaje</li>
+          </ol>
+        </div>
+
+        <!-- BOTÓN WHATSAPP -->
+        <a id="btn-wa" href="#" class="btn-wa-pago" onclick="enviarPorWA(event)">
+          <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.004 2.667C8.638 2.667 2.667 8.637 2.667 16c0 2.344.63 4.638 1.826 6.656L2.667 29.333l6.879-1.794A13.283 13.283 0 0016.004 29.334C23.37 29.334 29.334 23.364 29.334 16c0-7.364-5.964-13.333-13.33-13.333zm0 24.267a11 11 0 01-5.605-1.535l-.402-.238-4.082 1.065 1.088-3.964-.262-.41A10.959 10.959 0 015.001 16c0-6.072 4.93-11 11.003-11S27.001 9.928 27.001 16s-4.924 10.934-10.997 10.934zm6.009-8.21c-.326-.163-1.927-.952-2.226-1.06-.298-.108-.516-.163-.731.163-.218.326-.842 1.06-1.034 1.278-.19.217-.38.244-.706.082-.326-.163-1.376-.506-2.62-1.617-.968-.864-1.622-1.93-1.812-2.256-.19-.326-.02-.502.143-.664.147-.146.326-.38.49-.57.163-.19.217-.326.326-.543.108-.218.054-.408-.027-.57-.082-.163-.731-1.76-.999-2.41-.264-.636-.535-.549-.731-.559l-.622-.01c-.217 0-.57.082-.869.408-.298.326-1.141 1.115-1.141 2.715s1.168 3.15 1.33 3.368c.163.217 2.298 3.509 5.57 4.92.779.336 1.386.536 1.859.686.782.248 1.493.213 2.056.129.627-.094 1.927-.788 2.198-1.549.272-.762.272-1.414.19-1.549-.08-.136-.298-.217-.625-.38z"/>
+          </svg>
+          Enviar captura por WhatsApp
+        </a>
+
+        <div class="wa-note">
+          Al enviar la captura, nuestro equipo confirmará tu pedido y coordinará la entrega 🛵
+        </div>
+
+        <!-- ÉXITO -->
+        <div class="alert-success" id="alert-success">
+          ✅ ¡Pedido enviado con éxito!<br>
+          <span class="num-pedido" id="num-pedido">#BD-000</span><br>
+          Pronto te confirmaremos por WhatsApp 🎉
+        </div>
+
+        <div style="text-align:center;margin-top:20px;">
+          <button onclick="window.close()" style="
+            background:transparent;
+            border:2px solid #5C2D00;
+            color:#5C2D00;
+            font-weight:800;
+            padding:10px 28px;
+            border-radius:50px;
+            font-size:0.9rem;
+            cursor:pointer;
+            font-family:'Nunito',sans-serif;
+          ">✕ Cerrar ventana</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script src="cart.js"></script>
+  <script>
+    // Cargar datos del pedido
+    document.addEventListener('DOMContentLoaded', () => {
+      let order = null;
+      try {
+        order = JSON.parse(localStorage.getItem('bocados_order') || 'null');
+      } catch {}
+
+      const itemsEl = document.getElementById('pago-items');
+      const totalEl = document.getElementById('pago-total');
+      const qrMonto = document.getElementById('qr-monto');
+      const clienteEl = document.getElementById('pago-cliente');
+
+      if (!order || !order.cart || order.cart.length === 0) {
+        itemsEl.innerHTML = '<div style="color:#e53e3e;text-align:center;padding:10px;">⚠️ No hay pedido activo. Ve al carrito primero.</div>';
+        return;
+      }
+
+      const subtotal = order.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const delivery = 5;
+      const total = subtotal + delivery;
+
+      itemsEl.innerHTML = order.cart.map(item => `
+        <div class="pago-item-row">
+          <span>${item.qty}x ${item.name}</span>
+          <span>Bs. ${(item.price * item.qty).toFixed(2)}</span>
+        </div>
+      `).join('') + `
+        <div class="pago-item-row" style="color:#7a5a3a;">
+          <span>Delivery</span>
+          <span>Bs. ${delivery.toFixed(2)}</span>
+        </div>
+      `;
+
+      totalEl.textContent = `Bs. ${total.toFixed(2)}`;
+      if (qrMonto) qrMonto.textContent = total.toFixed(2);
+
+      if (order.name || order.address) {
+        clienteEl.innerHTML = `
+          ${order.name ? `👤 <strong>${order.name}</strong>` : ''}
+          ${order.address ? ` &nbsp;|&nbsp; 📍 ${order.address}` : ''}
+        `;
+      }
+
+      // Actualizar URL del botón WA
+      actualizarBtnWA(order, total);
+    });
+
+    function actualizarBtnWA(order, total) {
+      const delivery = 5;
+      const pedidoTexto = order.cart.map(i => `  • ${i.qty}x ${i.name} = Bs. ${(i.price * i.qty).toFixed(2)}`).join('\n');
+      const mensaje = `🥐 *NUEVO PEDIDO - Bocados Dorados*\n\n`
+        + `👤 Cliente: ${order.name || 'Sin nombre'}\n`
+        + `📍 Dirección: ${order.address || 'Sin dirección'}\n\n`
+        + `📋 *Detalle:*\n${pedidoTexto}\n`
+        + `  • Delivery: Bs. ${delivery.toFixed(2)}\n\n`
+        + `💰 *TOTAL: Bs. ${total.toFixed(2)}*\n\n`
+        + `📸 Adjunto mi comprobante de pago.`;
+
+      const btn = document.getElementById('btn-wa');
+      btn.href = `https://wa.me/59171886339?text=${encodeURIComponent(mensaje)}`;
+    }
+
+    function enviarPorWA(e) {
+      // Permitir abrir WA, luego mostrar confirmación
+      setTimeout(() => {
+        const alert = document.getElementById('alert-success');
+        const numPedido = document.getElementById('num-pedido');
+        const num = 'BD-' + Date.now().toString().slice(-5);
+        numPedido.textContent = '#' + num;
+        alert.style.display = 'block';
+        alert.scrollIntoView({ behavior: 'smooth' });
+        // Limpiar carrito al confirmar
+        localStorage.removeItem('bocados_cart');
+        localStorage.removeItem('bocados_order');
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
